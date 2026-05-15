@@ -1,0 +1,183 @@
+/**
+ * SIGEH — Módulo de Facturación
+ * S: Solo gestiona el ciclo de vida de facturas y sus servicios.
+ * O: La tasa de IVA (TAX_RATE) es configurable sin modificar el resto.
+ * L: recalcFact() puede ser sustituida por un motor de cálculo diferente.
+ * I: Las funciones de servicios (addSvcRow, calcSub, removeSvc) son
+ *    independientes y no imponen dependencias a los módulos externos.
+ * D: Depende de utils.js; no depende de auth.js, usuarios.js ni citas.js.
+ */
+
+'use strict';
+
+const TAX_RATE = 0.19; /* IVA configurable */
+
+let facturas = [];
+let fCtr     = 1000;
+let svcCtr   = 0;
+
+/* ══════════════════════════════
+   Gestión del formulario
+══════════════════════════════ */
+
+function toggleFactForm() {
+  const card     = document.getElementById('factFormCard');
+  const isHidden = card.style.display === 'none' || card.style.display === '';
+  card.style.display = isHidden ? 'block' : 'none';
+  if (isHidden) resetFactForm();
+}
+
+function resetFactForm() {
+  clearFields(['f-nombre', 'f-doc']);
+  document.getElementById('f-fecha').value  = new Date().toISOString().split('T')[0];
+  document.getElementById('f-medico').value = '';
+  document.getElementById('f-estado').value = 'Pendiente';
+  document.getElementById('f-metodo').value = '';
+  document.getElementById('svcBody').innerHTML = '';
+  hideError('f-err');
+  svcCtr = 0;
+  addSvcRow();
+  recalcFact();
+}
+
+/* ══════════════════════════════
+   Filas de servicios
+══════════════════════════════ */
+
+function addSvcRow() {
+  const id = svcCtr++;
+  const tr = document.createElement('tr');
+  tr.id = `sr-${id}`;
+  tr.innerHTML = `
+    <td><input type="text" placeholder="Consulta, examen, etc." id="sd-${id}" oninput="recalcFact()" style="width:100%"/></td>
+    <td><input type="number" value="1" min="1" id="sq-${id}" oninput="calcSub(${id});recalcFact()" style="width:80px"/></td>
+    <td><input type="number" value="0" min="0" step="0.01" id="sp-${id}" oninput="calcSub(${id});recalcFact()" style="width:120px"/></td>
+    <td id="ss-${id}" style="font-weight:600">$0.00</td>
+    <td><button class="btn-p btn-danger-p" onclick="removeSvc(${id})">✕</button></td>`;
+  document.getElementById('svcBody').appendChild(tr);
+}
+
+function removeSvc(id) {
+  document.getElementById(`sr-${id}`)?.remove();
+  recalcFact();
+}
+
+function calcSub(id) {
+  const qty   = parseFloat(document.getElementById(`sq-${id}`)?.value) || 0;
+  const price = parseFloat(document.getElementById(`sp-${id}`)?.value) || 0;
+  const sub   = document.getElementById(`ss-${id}`);
+  if (sub) sub.textContent = `$${(qty * price).toFixed(2)}`;
+}
+
+/* ══════════════════════════════
+   Cálculo de totales
+══════════════════════════════ */
+
+function recalcFact() {
+  let subtotal = 0;
+  document.querySelectorAll('#svcBody tr').forEach(tr => {
+    const id = tr.id.split('-')[1];
+    const qty   = parseFloat(document.getElementById(`sq-${id}`)?.value) || 0;
+    const price = parseFloat(document.getElementById(`sp-${id}`)?.value) || 0;
+    subtotal += qty * price;
+  });
+
+  const iva   = subtotal * TAX_RATE;
+  const total = subtotal + iva;
+
+  document.getElementById('r-sub').textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById('r-iva').textContent = `$${iva.toFixed(2)}`;
+  document.getElementById('r-tot').textContent = `$${total.toFixed(2)}`;
+
+  return { subtotal, iva, total };
+}
+
+/* ══════════════════════════════
+   CRUD de facturas
+══════════════════════════════ */
+
+function _validateFacturaForm(n, d, f, m, mt) {
+  if (!n)  return 'El nombre del paciente es obligatorio.';
+  if (!d)  return 'El documento es obligatorio.';
+  if (!f)  return 'Seleccione una fecha.';
+  if (!m)  return 'Seleccione un médico.';
+  if (!mt) return 'Seleccione un método de pago.';
+  return null;
+}
+
+function generarFactura() {
+  const n   = document.getElementById('f-nombre').value.trim();
+  const d   = document.getElementById('f-doc').value.trim();
+  const f   = document.getElementById('f-fecha').value;
+  const m   = document.getElementById('f-medico').value;
+  const s   = document.getElementById('f-estado').value;
+  const mt  = document.getElementById('f-metodo').value;
+  const err = _validateFacturaForm(n, d, f, m, mt);
+
+  hideError('f-err');
+  if (err) { showError('f-err', err); return; }
+
+  const { subtotal, iva, total } = recalcFact();
+  if (total <= 0) {
+    showError('f-err', 'Agregue al menos un servicio con valor mayor a cero.');
+    return;
+  }
+
+  const fid = ++fCtr;
+  facturas.push({ id: fid, n, d, f, m, s, mt, sub: subtotal, iva, tot: total });
+  renderFacturas();
+  updateFStats();
+  toggleFactForm();
+  toast(`✅ Factura N° FAC-${fid} generada.`);
+}
+
+function anularFactura(id) {
+  if (!confirm('¿Anular esta factura?')) return;
+  const factura = facturas.find(x => x.id === id);
+  if (factura) {
+    factura.s = 'Anulada';
+    renderFacturas();
+    updateFStats();
+    toast('Factura anulada.', '#e74c3c');
+  }
+}
+
+/* ══════════════════════════════
+   Render y estadísticas
+══════════════════════════════ */
+
+function renderFacturas() {
+  const tbody = document.getElementById('factBody');
+  const empty = document.getElementById('factEmpty');
+
+  if (!facturas.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  tbody.innerHTML = facturas.map(f => `
+    <tr>
+      <td><b>FAC-${f.id}</b></td>
+      <td>${f.n}</td>
+      <td>${f.d}</td>
+      <td>${f.m}</td>
+      <td>${fmtDate(f.f)}</td>
+      <td style="font-weight:700;color:var(--teal)">$${f.tot.toFixed(2)}</td>
+      <td><span class="badge ${badgeCls(f.s)}">${f.s}</span></td>
+      <td>${f.s !== 'Anulada'
+        ? `<button class="btn-p btn-danger-p" onclick="anularFactura(${f.id})">Anular</button>`
+        : '—'
+      }</td>
+    </tr>
+  `).join('');
+}
+
+function updateFStats() {
+  const pagadas = facturas.filter(f => f.s === 'Pagada');
+  document.getElementById('f-total').textContent = facturas.length;
+  document.getElementById('f-pag').textContent   = pagadas.length;
+  document.getElementById('f-pend').textContent  = facturas.filter(f => f.s === 'Pendiente').length;
+  document.getElementById('f-$').textContent     = `$${pagadas.reduce((s, f) => s + f.tot, 0).toFixed(0)}`;
+}

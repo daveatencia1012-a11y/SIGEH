@@ -4,8 +4,24 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SIGEH – Sistema Integral de Gestión Hospitalaria</title>
+
+  <!-- Fuentes -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
+
+  <!--
+    ═══════════════════════════════════════════════════════
+    HOJAS DE ESTILO — Principio de Responsabilidad Única (S)
+    Cada archivo CSS tiene una sola responsabilidad temática.
+    ═══════════════════════════════════════════════════════
+    variables.css  → tokens de diseño y animaciones globales
+    login.css      → estilos exclusivos de la pantalla de login
+    dashboard.css  → navbar, hero, módulos del dashboard
+    components.css → componentes reutilizables entre páginas
+  -->
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
 </head>
 <body>
 
@@ -59,7 +75,7 @@
 
     <button class="btn-login" id="loginBtn" onclick="doLogin()">Iniciar Sesión</button>
 
-    <div class="alert error"  id="l-error"></div>
+    <div class="alert error"   id="l-error"></div>
     <div class="alert success" id="l-success"></div>
 
     <div class="creds">
@@ -81,7 +97,9 @@
 
   <nav class="navbar">
     <div class="nb-brand">
-      <div class="nb-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg></div>
+      <div class="nb-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg>
+      </div>
       <div><span>SIGEH</span><small>GESTIÓN HOSPITALARIA</small></div>
     </div>
     <div class="nb-right">
@@ -93,7 +111,6 @@
     </div>
   </nav>
 
-  <!-- Hero -->
   <div class="hero">
     <div class="hero-inner">
       <div class="hero-tag"><span></span> Sistema activo</div>
@@ -102,24 +119,22 @@
     </div>
   </div>
 
-  <!-- Stats -->
   <div class="stats-bar">
     <div class="stats-inner">
       <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Módulos activos</div></div>
       <div class="stat-item"><div class="stat-num">247</div><div class="stat-lbl">Pacientes registrados</div></div>
-      <div class="stat-item"><div class="stat-num">19</div><div class="stat-lbl">Citas hoy</div></div>
+      <div class="stat-item"><div class="stat-num">18</div><div class="stat-lbl">Citas hoy</div></div>
       <div class="stat-item"><div class="stat-num">$12.4M</div><div class="stat-lbl">Facturación mensual</div></div>
     </div>
   </div>
 
-  <!-- Modules -->
   <div class="modules-section">
     <div class="section-title">Módulos del Sistema</div>
     <p class="section-sub">Haz clic en cualquier módulo para acceder a sus funcionalidades.</p>
 
     <div class="modules-grid">
 
-      <!-- Módulo Login / Usuarios -->
+      <!-- Módulo Usuarios -->
       <div class="module-card" onclick="goTo('page-login-module')">
         <div class="mc-header">
           <div class="mc-icon blue">
@@ -202,7 +217,7 @@
 
 
 <!-- ══════════════════════════════════════════
-     PAGE 3: MÓDULO USUARIOS / LOGIN
+     PAGE 3: MÓDULO USUARIOS
 ══════════════════════════════════════════ -->
 <div id="page-login-module" class="page">
   <nav class="navbar">
@@ -217,11 +232,14 @@
 
   <div class="mod-container">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
-      <div><h1 style="font-size:22px;font-weight:600;">Gestión de Usuarios</h1><p style="font-size:13px;color:var(--gray);margin-top:4px;">Registra y administra los usuarios del sistema.</p></div>
+      <div>
+        <h1 style="font-size:22px;font-weight:600;">Gestión de Usuarios</h1>
+        <p style="font-size:13px;color:var(--gray);margin-top:4px;">Registra y administra los usuarios del sistema.</p>
+      </div>
       <button class="btn-p btn-primary" onclick="toggleUserForm()">+ Nuevo Usuario</button>
     </div>
 
-    <!-- Form -->
+    <!-- Formulario -->
     <div class="mod-card" id="userFormCard" style="display:none;">
       <div class="mod-title">Registrar Nuevo Usuario</div>
       <div class="g2">
@@ -254,12 +272,14 @@
       </div>
     </div>
 
-    <!-- Table -->
+    <!-- Tabla -->
     <div class="mod-card">
       <div class="mod-title">Usuarios Registrados</div>
       <div style="overflow-x:auto;">
         <table class="tbl">
-          <thead><tr><th>#</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <thead>
+            <tr><th>#</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
           <tbody id="usersBody"></tbody>
         </table>
         <div class="empty-st" id="usersEmpty">No hay usuarios registrados aún.</div>
@@ -285,7 +305,10 @@
 
   <div class="mod-container">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
-      <div><h1 style="font-size:22px;font-weight:600;">Gestión de Citas</h1><p style="font-size:13px;color:var(--gray);margin-top:4px;">Registra y administra las citas médicas del sistema.</p></div>
+      <div>
+        <h1 style="font-size:22px;font-weight:600;">Gestión de Citas</h1>
+        <p style="font-size:13px;color:var(--gray);margin-top:4px;">Registra y administra las citas médicas del sistema.</p>
+      </div>
       <button class="btn-p btn-primary" onclick="toggleCitaForm()">+ Nueva Cita</button>
     </div>
 
@@ -295,6 +318,7 @@
       <div class="st-box r"><div class="num" id="c-canc">0</div><div class="lbl">Canceladas</div></div>
     </div>
 
+    <!-- Formulario -->
     <div class="mod-card" id="citaFormCard" style="display:none;">
       <div class="mod-title">Registrar Nueva Cita</div>
       <div class="g2">
@@ -328,7 +352,10 @@
         <div class="fld"><label>Fecha</label><input id="c-fecha" type="date"/></div>
         <div class="fld"><label>Hora</label><input id="c-hora" type="time"/></div>
       </div>
-      <div class="fld" style="margin-top:16px;"><label>Observaciones</label><textarea id="c-obs" placeholder="Motivo de consulta..."></textarea></div>
+      <div class="fld" style="margin-top:16px;">
+        <label>Observaciones</label>
+        <textarea id="c-obs" placeholder="Motivo de consulta..."></textarea>
+      </div>
       <div id="c-err" style="display:none;color:var(--red);font-size:13px;margin-top:12px;padding:10px 14px;background:#fdecea;border-radius:8px;"></div>
       <div class="form-act">
         <button class="btn-p btn-ghost-p" onclick="toggleCitaForm()">Cancelar</button>
@@ -336,11 +363,14 @@
       </div>
     </div>
 
+    <!-- Tabla -->
     <div class="mod-card">
       <div class="mod-title">Listado de Citas</div>
       <div style="overflow-x:auto;">
         <table class="tbl">
-          <thead><tr><th>#</th><th>Paciente</th><th>Documento</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <thead>
+            <tr><th>#</th><th>Paciente</th><th>Documento</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
           <tbody id="citasBody"></tbody>
         </table>
         <div class="empty-st" id="citasEmpty">No hay citas registradas aún.</div>
@@ -366,7 +396,10 @@
 
   <div class="mod-container">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
-      <div><h1 style="font-size:22px;font-weight:600;">Facturación</h1><p style="font-size:13px;color:var(--gray);margin-top:4px;">Genera y gestiona las facturas de los servicios hospitalarios.</p></div>
+      <div>
+        <h1 style="font-size:22px;font-weight:600;">Facturación</h1>
+        <p style="font-size:13px;color:var(--gray);margin-top:4px;">Genera y gestiona las facturas de los servicios hospitalarios.</p>
+      </div>
       <button class="btn-p btn-primary" onclick="toggleFactForm()">+ Nueva Factura</button>
     </div>
 
@@ -377,6 +410,7 @@
       <div class="st-box r"><div class="num" id="f-$">$0</div><div class="lbl">Total recaudado</div></div>
     </div>
 
+    <!-- Formulario -->
     <div class="mod-card" id="factFormCard" style="display:none;">
       <div class="mod-title">Nueva Factura</div>
       <div class="g3">
@@ -393,7 +427,9 @@
           </select>
         </div>
         <div class="fld"><label>Estado de Pago</label>
-          <select id="f-estado"><option>Pendiente</option><option>Pagada</option><option>Anulada</option></select>
+          <select id="f-estado">
+            <option>Pendiente</option><option>Pagada</option><option>Anulada</option>
+          </select>
         </div>
         <div class="fld"><label>Método de Pago</label>
           <select id="f-metodo">
@@ -407,7 +443,15 @@
       <div style="margin-top:22px;">
         <div class="mod-title" style="margin-bottom:14px;">Servicios / Conceptos</div>
         <table class="svc-tbl">
-          <thead><tr><th style="width:42%">Descripción</th><th style="width:15%">Cantidad</th><th style="width:20%">Valor unit. ($)</th><th style="width:18%">Subtotal</th><th style="width:5%"></th></tr></thead>
+          <thead>
+            <tr>
+              <th style="width:42%">Descripción</th>
+              <th style="width:15%">Cantidad</th>
+              <th style="width:20%">Valor unit. ($)</th>
+              <th style="width:18%">Subtotal</th>
+              <th style="width:5%"></th>
+            </tr>
+          </thead>
           <tbody id="svcBody"></tbody>
         </table>
         <button class="add-row-btn" onclick="addSvcRow()">+ Agregar servicio</button>
@@ -426,11 +470,14 @@
       </div>
     </div>
 
+    <!-- Tabla -->
     <div class="mod-card">
       <div class="mod-title">Facturas Registradas</div>
       <div style="overflow-x:auto;">
         <table class="tbl">
-          <thead><tr><th>N° Factura</th><th>Paciente</th><th>Documento</th><th>Médico</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <thead>
+            <tr><th>N° Factura</th><th>Paciente</th><th>Documento</th><th>Médico</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
           <tbody id="factBody"></tbody>
         </table>
         <div class="empty-st" id="factEmpty">No hay facturas registradas aún.</div>
@@ -439,9 +486,35 @@
   </div>
 </div>
 
-<!-- TOAST GLOBAL -->
+
+<!-- Toast global -->
 <div class="toast-g" id="gToast"></div>
 
-<script src="main.js"></script>
+
+<!--
+  ═══════════════════════════════════════════════════════════
+  SCRIPTS — Principio de Responsabilidad Única (S) +
+             Principio de Inversión de Dependencias (D)
+
+  El orden importa: utils.js primero (base), luego módulos.
+  Cada módulo de negocio depende de utils, no entre sí.
+  ═══════════════════════════════════════════════════════════
+  utils.js       → goTo, toast, fmtDate, badgeCls (utilidades puras)
+  auth.js        → doLogin, doLogout, toggleEye (autenticación)
+  usuarios.js    → CRUD de usuarios del sistema
+  citas.js       → CRUD de citas médicas
+  facturacion.js → CRUD de facturas y cálculos de IVA
+-->
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/usuarios.js"></script>
+<script src="js/citas.js"></script>
+<script src="js/facturacion.js"></script>
+
+<script>
+  /* Punto de entrada: mostrar la pantalla de login */
+  goTo('page-login');
+</script>
+
 </body>
 </html>

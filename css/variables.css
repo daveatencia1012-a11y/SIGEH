@@ -1,0 +1,47 @@
+/* ══════════════════════════════
+   SIGEH — Variables globales y estilos base
+   S: Cada archivo CSS tiene una sola responsabilidad
+══════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #0a1628;
+  --navy2:  #112240;
+  --teal:   #0d7c66;
+  --teal2:  #16a085;
+  --teal3:  #1abc9c;
+  --ice:    #e8f4f1;
+  --white:  #ffffff;
+  --gray:   #6b7a8d;
+  --light:  #f4f7fa;
+  --border: #cdd8e0;
+  --red:    #e74c3c;
+  --amber:  #f39c12;
+  --green:  #27ae60;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Páginas ── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: flex; flex-direction: column; }
+
+/* ── Animaciones comunes ── */
+@keyframes blob {
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-30px) scale(1.05); }
+}
+@keyframes slideUp {
+  from{ opacity:0; transform:translateY(50px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@keyframes pulse{ 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(1.4);} }
+@keyframes cardIn{ from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+@keyframes toastIn{ from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);} }
