@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIGEH – Sistema Integral de Gestión Hospitalaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1: LOGIN
+══════════════════════════════════════════ -->
+<div id="page-login" class="page active">
+  <div class="bg-blob"></div>
+  <div class="bg-blob"></div>
+  <div class="bg-blob"></div>
+
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>SIGEH</h1>
+        <p>Sistema Integral de Gestión Hospitalaria</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>Bienvenido de nuevo</h2>
+    <p class="sub">Ingresa tus credenciales para acceder al sistema.</p>
+
+    <div class="field">
+      <label>Usuario</label>
+      <div class="input-wrap">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <input id="l-user" type="text" placeholder="usuario@hospital.com" autocomplete="username"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Contraseña</label>
+      <div class="input-wrap">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+        <button class="eye-btn" onclick="toggleEye()" type="button">
+          <svg id="eye-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="row-mid">
+      <label class="chk-label"><input type="checkbox" id="remember"/> Recordar sesión</label>
+      <a href="#" class="link">¿Olvidaste tu contraseña?</a>
+    </div>
+
+    <button class="btn-login" id="loginBtn" onclick="doLogin()">Iniciar Sesión</button>
+
+    <div class="alert error"  id="l-error"></div>
+    <div class="alert success" id="l-success"></div>
+
+    <div class="creds">
+      <b>Credenciales de prueba:</b><br>
+      👨‍💼 admin@hospital.com / <b>Admin123</b> — Administrador<br>
+      👨‍⚕️ medico@hospital.com / <b>Medico456</b> — Médico<br>
+      🗂️ recep@hospital.com &nbsp;/ <b>Recep789</b> &nbsp;— Recepcionista
+    </div>
+
+    <div class="login-footer">SoftHealth Solutions S.A.S. · v2.4.1 · 2026</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2: BIENVENIDA / DASHBOARD
+══════════════════════════════════════════ -->
+<div id="page-welcome" class="page">
+
+  <nav class="navbar">
+    <div class="nb-brand">
+      <div class="nb-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg></div>
+      <div><span>SIGEH</span><small>GESTIÓN HOSPITALARIA</small></div>
+    </div>
+    <div class="nb-right">
+      <div class="nb-user">
+        <div class="nb-avatar" id="w-avatar">A</div>
+        <span id="w-username">Usuario</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">⏻ Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag"><span></span> Sistema activo</div>
+      <h2 id="hero-greeting">Bienvenido al sistema SIGEH</h2>
+      <p>Selecciona uno de los módulos disponibles para comenzar a trabajar. Gestiona citas, facturación y el acceso de usuarios desde un solo lugar.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Módulos activos</div></div>
+      <div class="stat-item"><div class="stat-num">247</div><div class="stat-lbl">Pacientes registrados</div></div>
+      <div class="stat-item"><div class="stat-num">19</div><div class="stat-lbl">Citas hoy</div></div>
+      <div class="stat-item"><div class="stat-num">$12.4M</div><div class="stat-lbl">Facturación mensual</div></div>
+    </div>
+  </div>
+
+  <!-- Modules -->
+  <div class="modules-section">
+    <div class="section-title">Módulos del Sistema</div>
+    <p class="section-sub">Haz clic en cualquier módulo para acceder a sus funcionalidades.</p>
+
+    <div class="modules-grid">
+
+      <!-- Módulo Login / Usuarios -->
+      <div class="module-card" onclick="goTo('page-login-module')">
+        <div class="mc-header">
+          <div class="mc-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="mc-info">
+            <h3>Gestión de Usuarios</h3>
+            <p>Administra los usuarios y roles del sistema hospitalario.</p>
+          </div>
+        </div>
+        <div class="mc-body">
+          <ul class="mc-features">
+            <li>Registro de nuevos usuarios</li>
+            <li>Asignación de roles y permisos</li>
+            <li>Control de accesos al sistema</li>
+            <li>Cambio y recuperación de contraseñas</li>
+          </ul>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status">Activo</span>
+          <button class="mc-btn">Abrir módulo →</button>
+        </div>
+      </div>
+
+      <!-- Módulo Citas -->
+      <div class="module-card" onclick="goTo('page-citas')">
+        <div class="mc-header">
+          <div class="mc-icon green">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="mc-info">
+            <h3>Gestión de Citas</h3>
+            <p>Programa y administra las citas médicas de los pacientes.</p>
+          </div>
+        </div>
+        <div class="mc-body">
+          <ul class="mc-features">
+            <li>Registro de nuevas citas</li>
+            <li>Asignación de médico y especialidad</li>
+            <li>Control de estados de citas</li>
+            <li>Historial de atenciones</li>
+          </ul>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status">Activo</span>
+          <button class="mc-btn">Abrir módulo →</button>
+        </div>
+      </div>
+
+      <!-- Módulo Facturación -->
+      <div class="module-card" onclick="goTo('page-facturacion')">
+        <div class="mc-header">
+          <div class="mc-icon amber">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="mc-info">
+            <h3>Facturación</h3>
+            <p>Genera y gestiona las facturas de los servicios hospitalarios.</p>
+          </div>
+        </div>
+        <div class="mc-body">
+          <ul class="mc-features">
+            <li>Generación de facturas</li>
+            <li>Registro de servicios y valores</li>
+            <li>Cálculo automático de IVA</li>
+            <li>Control de pagos pendientes</li>
+          </ul>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-status">Activo</span>
+          <button class="mc-btn">Abrir módulo →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="info-bar">ℹ️ SIGEH · SoftHealth Solutions S.A.S. · Todos los datos son ficticios con fines académicos.</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 3: MÓDULO USUARIOS / LOGIN
+══════════════════════════════════════════ -->
+<div id="page-login-module" class="page">
+  <nav class="navbar">
+    <div class="nb-brand">
+      <div class="nb-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg></div>
+      <div><span>SIGEH</span><small>GESTIÓN HOSPITALARIA</small></div>
+    </div>
+    <div class="nb-right">
+      <button class="btn-back" onclick="goTo('page-welcome')">← Volver al inicio</button>
+    </div>
+  </nav>
+
+  <div class="mod-container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
+      <div><h1 style="font-size:22px;font-weight:600;">Gestión de Usuarios</h1><p style="font-size:13px;color:var(--gray);margin-top:4px;">Registra y administra los usuarios del sistema.</p></div>
+      <button class="btn-p btn-primary" onclick="toggleUserForm()">+ Nuevo Usuario</button>
+    </div>
+
+    <!-- Form -->
+    <div class="mod-card" id="userFormCard" style="display:none;">
+      <div class="mod-title">Registrar Nuevo Usuario</div>
+      <div class="g2">
+        <div class="fld"><label>Nombre completo</label><input id="u-nombre" type="text" placeholder="Ej: Juan Pérez"/></div>
+        <div class="fld"><label>Correo electrónico</label><input id="u-email" type="email" placeholder="usuario@hospital.com"/></div>
+      </div>
+      <div class="g3" style="margin-top:16px;">
+        <div class="fld"><label>Contraseña</label><input id="u-pass" type="password" placeholder="Mínimo 6 caracteres"/></div>
+        <div class="fld"><label>Rol</label>
+          <select id="u-rol">
+            <option value="">-- Seleccione --</option>
+            <option>Administrador</option>
+            <option>Médico</option>
+            <option>Recepcionista</option>
+            <option>Enfermero/a</option>
+            <option>Auxiliar</option>
+          </select>
+        </div>
+        <div class="fld"><label>Estado</label>
+          <select id="u-estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+      <div id="u-err" style="display:none;color:var(--red);font-size:13px;margin-top:12px;padding:10px 14px;background:#fdecea;border-radius:8px;"></div>
+      <div class="form-act">
+        <button class="btn-p btn-ghost-p" onclick="toggleUserForm()">Cancelar</button>
+        <button class="btn-p btn-primary" onclick="registrarUsuario()">Guardar Usuario</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="mod-card">
+      <div class="mod-title">Usuarios Registrados</div>
+      <div style="overflow-x:auto;">
+        <table class="tbl">
+          <thead><tr><th>#</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+        <div class="empty-st" id="usersEmpty">No hay usuarios registrados aún.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 4: GESTIÓN DE CITAS
+══════════════════════════════════════════ -->
+<div id="page-citas" class="page">
+  <nav class="navbar">
+    <div class="nb-brand">
+      <div class="nb-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg></div>
+      <div><span>SIGEH</span><small>GESTIÓN HOSPITALARIA</small></div>
+    </div>
+    <div class="nb-right">
+      <button class="btn-back" onclick="goTo('page-welcome')">← Volver al inicio</button>
+    </div>
+  </nav>
+
+  <div class="mod-container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
+      <div><h1 style="font-size:22px;font-weight:600;">Gestión de Citas</h1><p style="font-size:13px;color:var(--gray);margin-top:4px;">Registra y administra las citas médicas del sistema.</p></div>
+      <button class="btn-p btn-primary" onclick="toggleCitaForm()">+ Nueva Cita</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="st-box"><div class="num" id="c-total">0</div><div class="lbl">Total citas</div></div>
+      <div class="st-box a"><div class="num" id="c-pend">0</div><div class="lbl">Pendientes</div></div>
+      <div class="st-box r"><div class="num" id="c-canc">0</div><div class="lbl">Canceladas</div></div>
+    </div>
+
+    <div class="mod-card" id="citaFormCard" style="display:none;">
+      <div class="mod-title">Registrar Nueva Cita</div>
+      <div class="g2">
+        <div class="fld"><label>Nombre del Paciente</label><input id="c-nombre" type="text" placeholder="Ej: Ana Gómez"/></div>
+        <div class="fld"><label>Número de Documento</label><input id="c-doc" type="text" placeholder="Ej: 1234567890"/></div>
+      </div>
+      <div class="g3" style="margin-top:16px;">
+        <div class="fld"><label>Especialidad</label>
+          <select id="c-esp">
+            <option value="">-- Seleccione --</option>
+            <option>Medicina General</option><option>Pediatría</option>
+            <option>Cardiología</option><option>Ginecología</option>
+            <option>Traumatología</option><option>Neurología</option>
+          </select>
+        </div>
+        <div class="fld"><label>Médico</label>
+          <select id="c-medico">
+            <option value="">-- Seleccione --</option>
+            <option>Dr. Álvarez</option><option>Dra. Torres</option>
+            <option>Dr. Mendoza</option><option>Dra. Ríos</option>
+          </select>
+        </div>
+        <div class="fld"><label>Estado</label>
+          <select id="c-estado">
+            <option>Pendiente</option><option>Confirmada</option>
+            <option>Cancelada</option><option>Atendida</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2" style="margin-top:16px;">
+        <div class="fld"><label>Fecha</label><input id="c-fecha" type="date"/></div>
+        <div class="fld"><label>Hora</label><input id="c-hora" type="time"/></div>
+      </div>
+      <div class="fld" style="margin-top:16px;"><label>Observaciones</label><textarea id="c-obs" placeholder="Motivo de consulta..."></textarea></div>
+      <div id="c-err" style="display:none;color:var(--red);font-size:13px;margin-top:12px;padding:10px 14px;background:#fdecea;border-radius:8px;"></div>
+      <div class="form-act">
+        <button class="btn-p btn-ghost-p" onclick="toggleCitaForm()">Cancelar</button>
+        <button class="btn-p btn-primary" onclick="registrarCita()">Guardar Cita</button>
+      </div>
+    </div>
+
+    <div class="mod-card">
+      <div class="mod-title">Listado de Citas</div>
+      <div style="overflow-x:auto;">
+        <table class="tbl">
+          <thead><tr><th>#</th><th>Paciente</th><th>Documento</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="citasBody"></tbody>
+        </table>
+        <div class="empty-st" id="citasEmpty">No hay citas registradas aún.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 5: FACTURACIÓN
+══════════════════════════════════════════ -->
+<div id="page-facturacion" class="page">
+  <nav class="navbar">
+    <div class="nb-brand">
+      <div class="nb-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3v4H8v2h4v4h2v-4h4v-2h-4V6h-2z"/></svg></div>
+      <div><span>SIGEH</span><small>GESTIÓN HOSPITALARIA</small></div>
+    </div>
+    <div class="nb-right">
+      <button class="btn-back" onclick="goTo('page-welcome')">← Volver al inicio</button>
+    </div>
+  </nav>
+
+  <div class="mod-container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
+      <div><h1 style="font-size:22px;font-weight:600;">Facturación</h1><p style="font-size:13px;color:var(--gray);margin-top:4px;">Genera y gestiona las facturas de los servicios hospitalarios.</p></div>
+      <button class="btn-p btn-primary" onclick="toggleFactForm()">+ Nueva Factura</button>
+    </div>
+
+    <div class="stats4">
+      <div class="st-box"><div class="num" id="f-total">0</div><div class="lbl">Facturas emitidas</div></div>
+      <div class="st-box" style="border-left-color:var(--green)"><div class="num" id="f-pag">0</div><div class="lbl">Pagadas</div></div>
+      <div class="st-box a"><div class="num" id="f-pend">0</div><div class="lbl">Pendientes</div></div>
+      <div class="st-box r"><div class="num" id="f-$">$0</div><div class="lbl">Total recaudado</div></div>
+    </div>
+
+    <div class="mod-card" id="factFormCard" style="display:none;">
+      <div class="mod-title">Nueva Factura</div>
+      <div class="g3">
+        <div class="fld"><label>Nombre del Paciente</label><input id="f-nombre" type="text" placeholder="Ej: María Rodríguez"/></div>
+        <div class="fld"><label>Número de Documento</label><input id="f-doc" type="text" placeholder="Ej: 1098765432"/></div>
+        <div class="fld"><label>Fecha</label><input id="f-fecha" type="date"/></div>
+      </div>
+      <div class="g3" style="margin-top:16px;">
+        <div class="fld"><label>Médico Tratante</label>
+          <select id="f-medico">
+            <option value="">-- Seleccione --</option>
+            <option>Dr. Álvarez</option><option>Dra. Torres</option>
+            <option>Dr. Mendoza</option><option>Dra. Ríos</option>
+          </select>
+        </div>
+        <div class="fld"><label>Estado de Pago</label>
+          <select id="f-estado"><option>Pendiente</option><option>Pagada</option><option>Anulada</option></select>
+        </div>
+        <div class="fld"><label>Método de Pago</label>
+          <select id="f-metodo">
+            <option value="">-- Seleccione --</option>
+            <option>Efectivo</option><option>Tarjeta débito</option>
+            <option>Tarjeta crédito</option><option>Seguro médico</option><option>Transferencia</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="mod-title" style="margin-bottom:14px;">Servicios / Conceptos</div>
+        <table class="svc-tbl">
+          <thead><tr><th style="width:42%">Descripción</th><th style="width:15%">Cantidad</th><th style="width:20%">Valor unit. ($)</th><th style="width:18%">Subtotal</th><th style="width:5%"></th></tr></thead>
+          <tbody id="svcBody"></tbody>
+        </table>
+        <button class="add-row-btn" onclick="addSvcRow()">+ Agregar servicio</button>
+      </div>
+
+      <div class="summary-box">
+        <div class="sum-row"><span>Subtotal</span><span id="r-sub">$0.00</span></div>
+        <div class="sum-row"><span>IVA (19%)</span><span id="r-iva">$0.00</span></div>
+        <div class="sum-row total"><span>TOTAL</span><span id="r-tot">$0.00</span></div>
+      </div>
+
+      <div id="f-err" style="display:none;color:var(--red);font-size:13px;margin-top:12px;padding:10px 14px;background:#fdecea;border-radius:8px;"></div>
+      <div class="form-act">
+        <button class="btn-p btn-ghost-p" onclick="toggleFactForm()">Cancelar</button>
+        <button class="btn-p btn-primary" onclick="generarFactura()">Generar Factura</button>
+      </div>
+    </div>
+
+    <div class="mod-card">
+      <div class="mod-title">Facturas Registradas</div>
+      <div style="overflow-x:auto;">
+        <table class="tbl">
+          <thead><tr><th>N° Factura</th><th>Paciente</th><th>Documento</th><th>Médico</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="factBody"></tbody>
+        </table>
+        <div class="empty-st" id="factEmpty">No hay facturas registradas aún.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST GLOBAL -->
+<div class="toast-g" id="gToast"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
