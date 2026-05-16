@@ -1,7 +1,11 @@
 /**
  * SIGEH — Utilidades globales
- * S: Solo funciones de propósito general (formateo, UI auxiliar)
+ * S: Solo funciones de propósito general (formateo, UI auxiliar, seguridad)
  * I: Interfaz mínima: cada función recibe lo que necesita, nada más
+ *
+ * CAMBIOS v2.5:
+ *  - escapeHtml(): previene XSS en renders de tabla.
+ *  - updateDashboardStats(): calcula stats reales desde DB.
  */
 
 'use strict';
@@ -35,7 +39,7 @@ function fmtDate(d) {
 }
 
 /**
- * Devuelve la clase CSS del badge según el valor de estado.
+ * Devuelve la clase CSS del badge según el estado.
  * O: Para agregar nuevos estados, extender el mapa sin modificar esta función.
  */
 function badgeCls(estado) {
@@ -52,6 +56,41 @@ function badgeCls(estado) {
   return mapa[estado] || 'bg-gray';
 }
 
+/**
+ * Escapa caracteres HTML para prevenir XSS.
+ * Usar siempre al insertar datos del usuario en innerHTML.
+ */
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* ── Actualiza los stats del dashboard con datos reales de la DB ── */
+function updateDashboardStats() {
+  const pacientes = DB.getAll('pacientes');
+  const citas     = DB.getAll('citas');
+  const facturas  = DB.getAll('facturas');
+
+  const hoy = new Date().toISOString().split('T')[0];
+  const citasHoy = citas.filter(c => c.f === hoy).length;
+  const totalRecaudado = facturas
+    .filter(f => f.s === 'Pagada')
+    .reduce((sum, f) => sum + f.tot, 0);
+
+  const elPacientes = document.getElementById('stat-pacientes');
+  const elCitas     = document.getElementById('stat-citas-hoy');
+  const elFactura   = document.getElementById('stat-facturacion');
+
+  if (elPacientes) elPacientes.textContent = pacientes.length;
+  if (elCitas)     elCitas.textContent     = citasHoy;
+  if (elFactura)   elFactura.textContent   = `$${(totalRecaudado / 1000000).toFixed(1)}M`;
+}
+
 /* ── Mostrar/ocultar un elemento por ID ── */
 function toggleVisibility(elementId, show) {
   const el = document.getElementById(elementId);
@@ -66,7 +105,7 @@ function clearFields(ids) {
   });
 }
 
-/* ── Mostrar error en un elemento ── */
+/* ── Mostrar error ── */
 function showError(elementId, msg) {
   const el = document.getElementById(elementId);
   if (!el) return;
@@ -74,7 +113,7 @@ function showError(elementId, msg) {
   el.style.display = 'block';
 }
 
-/* ── Ocultar error en un elemento ── */
+/* ── Ocultar error ── */
 function hideError(elementId) {
   toggleVisibility(elementId, false);
 }
