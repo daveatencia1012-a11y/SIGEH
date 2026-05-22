@@ -96,3 +96,5 @@ facturacion.js  ← depende de utils.js
 ---
 
 _SoftHealth Solutions S.A.S. · SIGEH v2.4.1 · 2026_
+
+Trabajo de ingenieria de sotware.
