@@ -1,0 +1,9 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: SIGEH
+    ports:
+      - "6060:80"
+    volumes:
+      - ./SIGEH-HISTORIAL:/usr/share/nginx/html
+    restart: always
