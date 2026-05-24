@@ -1,0 +1,43 @@
+# ──────────────────────────────────────────────────
+# SIGEH — Base de datos MySQL 8.0
+# ──────────────────────────────────────────────────
+# Uso:
+#   docker compose -f DB/docker-compose.yml up -d
+#
+# Para conectarte desde tu máquina:
+#   Host: localhost
+#   Puerto: 3307 (configurable en .env)
+#   Usuario: sigeh_user
+#   Base de datos: sigeh
+# ──────────────────────────────────────────────────
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: sigeh-db
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "${MYSQL_PORT}:3306"
+
+    volumes:
+      - sigeh_db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    cap_add:
+      - SYS_NICE
+
+volumes:
+  sigeh_db_data:
+    name: sigeh_db_data

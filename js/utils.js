@@ -9,7 +9,7 @@
  */
 
 'use strict';
-
+const API_BASE_URL = 'http://localhost:9892';
 /* ── Navegación entre páginas ── */
 function goTo(pageId) {
   document.querySelectorAll('.page').forEach(p => {

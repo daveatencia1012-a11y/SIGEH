@@ -37,20 +37,6 @@ const MODULE_CARDS = {
 let currentUser = null;
 
 /* ══════════════════════════════
-   Seed: usuarios iniciales si la DB está vacía
-══════════════════════════════ */
-function _seedUsuarios() {
-  if (DB.getAll('usuarios').length > 0) return;
-
-  const seed = [
-    { nombre: 'Administrador', email: 'admin@hospital.com',  pass: btoa('Admin123'),  rol: 'Administrador', estado: 'Activo' },
-    { nombre: 'Dr. García',    email: 'medico@hospital.com', pass: btoa('Medico456'), rol: 'Médico',         estado: 'Activo' },
-    { nombre: 'Recepcionista', email: 'recep@hospital.com',  pass: btoa('Recep789'),  rol: 'Recepcionista',  estado: 'Activo' },
-  ];
-  seed.forEach(u => DB.insert('usuarios', u));
-}
-
-/* ══════════════════════════════
    Control de acceso por rol
 ══════════════════════════════ */
 function _applyRoleAccess(rol) {
@@ -93,7 +79,7 @@ function _updateWelcomeUI(user) {
 }
 
 /* ── Proceso de login ── */
-function doLogin() {
+async function doLogin() {
   const userInput = document.getElementById('l-user');
   const passInput = document.getElementById('l-pass');
   const loginBtn  = document.getElementById('loginBtn');
@@ -119,20 +105,18 @@ function doLogin() {
   loginBtn.disabled = true;
   loginBtn.innerHTML = '<span class="spinner"></span> Verificando...';
 
-  setTimeout(() => {
-    /* Busca en la DB de usuarios */
-    const usuarios = DB.getAll('usuarios');
-    const found = usuarios.find(
-      u => u.email.toLowerCase() === email &&
-           u.pass === btoa(password) &&
-           u.estado === 'Activo'
-    );
+  try {
+    const res = await fetch(API_BASE_URL + '/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
 
-    if (found) {
-      currentUser = found;
+    if (res.ok) {
+      currentUser = data.user;
       showError('l-success', '✅ Acceso concedido. Redirigiendo...');
-      _updateWelcomeUI(found);
-      /* Actualiza stats del dashboard con datos reales */
+      _updateWelcomeUI(data.user);
       updateDashboardStats();
       setTimeout(() => {
         loginBtn.innerHTML = 'Iniciar Sesión';
@@ -142,11 +126,15 @@ function doLogin() {
     } else {
       loginBtn.innerHTML = 'Iniciar Sesión';
       loginBtn.disabled  = false;
-      showError('l-error', '⚠️ Usuario o contraseña incorrectos, o cuenta inactiva.');
+      showError('l-error', '⚠️ ' + data.message);
       userInput.classList.add('err');
       passInput.classList.add('err');
     }
-  }, 1300);
+  } catch (err) {
+    loginBtn.innerHTML = 'Iniciar Sesión';
+    loginBtn.disabled  = false;
+    showError('l-error', '⚠️ Error de conexión con el servidor.');
+  }
 }
 
 /* ── Cerrar sesión ── */
@@ -166,5 +154,3 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ── Inicializar seed al cargar ── */
-_seedUsuarios();
